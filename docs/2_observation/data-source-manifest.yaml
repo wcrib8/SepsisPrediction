@@ -1,0 +1,25 @@
+dataset_id: sepsis_2019
+title: "Early Prediction of Sepsis from Clinical Data: The PhysioNet/Computing in Cardiology Challenge 2019"
+source_class: observed
+producer: "contributing U.S. hospital systems 'Hospital A' : Beth Israel Deaconess Medical Center in Boston. and 'Hospital B' : Emory University Hospital in Atlanta. and challenge organizers"
+distributor: "PhysioNet (MIT Laboratory for Computational Physiology)"
+source_url: "https://physionet.org/content/challenge-2019/1.0.0/#files-panel"
+retrieved_at_utc: "2026-09-28 18:15:00"
+source_version: "1.0.0"
+license_or_terms: "Creative Commons Attribution 4.0 International (CC BY 4.0) license"
+raw_file_name: "sepsis_2019.parquet"
+raw_sha256: "058E17393DFD8D3E2621DBDB4A10C866CD8F271C49BA6B7E21EA09E580125D66"
+one_record_represents: "One hour of one ICU patient's stay (a single patient-hour time step with recorded vitals, labs, demographics, and sepsis label status for that hour)"
+coverage: "exact dates not published. Data collected from above mentioned hospitals over approxiamtely the decade preceding 2019."
+geography_or_domain: "ICU admissions at two U.S. hospital systems ('Hospital A' and 'Hospital B')"
+selection_process: "Retrospective extraction of ICU stays from two hospital systems' electronic health records, de-identified and released for the 2019 PhysioNet/CinC Challenge; not a random or representative sample of all ICU patients nationally."
+known_exclusions: ["No clinical notes or imaging", "No medication/treatment records", "No outcomes beyond sepsis onset labeling (e.g., no mortality field)", "No hospital identity or exact dates (de-identified)", "Only two hospital systems represented"]
+sensitive_fields: ["Age", "Sex", "ICU length of stay", "SepsisLabel (implies health/diagnosis status)"]
+allowed_uses: ["Educational/coursework exploration and analysis", "Non-commercial research consistent with PhysioNet's data use agreement"]
+prohibited_uses: ["Re-identification of any patient", "Clinical decision-making without proper validation", "Redistribution outside PhysioNet's terms"]
+analysis_table:
+  file_name: "analysis/sepsis_2019_clean.csv"
+  sha256: "083ABA6E34AA7A217C6709B0F8DB2264FD13B4DB6ED2922FF42AD8D40C31EEF1"
+  pipeline_version: "src/cleaning.py v1"
+  one_row_represents: "One hour of one ICU patient's stay, same grain as the raw data, with columns renamed to snake_case, gender recoded to text, Unit1/Unit2 merged into a single icu_unit category, and a traceable row_id (patient_id + hospital + icu_hour) added; no vital or lab values were imputed or dropped."
+open_questions: ["Exact start/end dates of data collection are not published by PhysioNet, only an approximate ~decade-long window before 2019", "Whether Hospital A and Hospital B map one-to-one to Beth Israel Deaconess and Emory, or whether that mapping varies by challenge phase/subset", "What cleaning/imputation approach to use for the informative missingness in lab values before building the analysis table"]

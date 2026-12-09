@@ -1,0 +1,17 @@
+id,name,type,version,status,depends_on,owner,used_by,location
+D-001,PhysioNet 2019 combined parquet,raw data,1.0.0,frozen,,PhysioNet (source); Wolf (copy),D-002,data/raw/sepsis_2019.parquet (sha256 in data-source-manifest.yaml)
+C-001,Raw input validator,code,v1,active,D-001,Wolf,run_all.py,src/validate.py
+C-002,Cleaning pipeline (Module 3),code,v2,active,D-001;C-001,Wolf,D-002,src/cleaning.py
+D-002,Clean patient-hour table,interim data,v2,active,C-002,Wolf,D-003;D-004;F-001,data/interim/sepsis_2019_clean.csv
+F-001,Exploration figures,evidence,v1,active,D-002,Wolf,R-001,figures/
+D-003,SQLite relational DB,representation,v1,planned,D-002,Wolf,T-002,data/processed/sepsis.db
+D-004,Feature-window table,representation,v1,active,D-002,Wolf,M-002,data/processed/windows.parquet
+M-000,Module 4 decision tree baseline,model,v1,active,D-002,Wolf,E-001,src/baseline.py; notebooks/module04_decision_tree_baseline.ipynb
+M-001,Partial qSOFA rule baseline,model,v1,active,D-002,Wolf,E-001,src/baseline.py
+M-002,LightGBM primary model,model,v1,planned,D-004,Wolf,E-001;S-001;A-001,models/lgbm_v1.txt
+E-001,Held-out metrics + bootstrap CIs,evidence,v1,planned,M-000;M-001;M-002,Wolf,R-001,results/metrics.json
+S-001,Alert simulation,simulation,v1,planned,M-002,Wolf,R-001,src/simulate_alerts.py; results/simulation.csv
+A-001,Risk-score explainer (LLM),AI component,v1,planned,M-002;docs/3_semantics/data_dictionary.csv,Wolf,R-001,src/explain_llm.py
+T-001,Utility / validate / leakage tests,test,v1,passing,C-001;C-002,Wolf,,tests/
+T-002,Join tests,test,v1,planned,D-003,Wolf,,tests/test_join.py
+R-001,Written defense,report,v1,draft,E-001;S-001;A-001,Wolf,,docs/8_defense/defense.md

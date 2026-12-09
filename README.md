@@ -1,2 +1,57 @@
 # SepsisPrediction
 A model to predict sepsis.
+
+CS180 final portfolio: early prediction of sepsis in ICU patients from hourly vitals and labs (PhysioNet/CinC Challenge 2019, hospitals A and B).
+
+**Consequential question (TODO, keep in sync with docs/1_charter_registry/charter.md):**
+Should the ICU rapid-response team be alerted when a patient's predicted sepsis risk in the next 6 hours exceeds X?
+
+## How to run
+```bash
+pip install -r requirements.txt
+# put sepsis_2019.parquet in data/raw/ (see data/README.md)
+python run_all.py            # validate -> clean -> explore -> sqlite -> windows -> train -> evaluate
+python run_all.py --only explore
+pytest -q                    # verification, leakage, and controlled-failure tests
+```
+Seeds: `SEED = 42` in `src/config.py`. Data is not committed.
+
+## Where each rubric item lives
+| Deliverable / criterion | Location | Status |
+|---|---|---|
+| 1. Reproducible package (Integration 10) | `run_all.py`, `requirements.txt`, `src/`, `tests/`, `data/README.md` | skeleton; validate/clean/explore/windows done |
+| 2. System report + defense (Communication 10) | `docs/8_defense/defense.md`, `video_script.md` | outline |
+| 3. Charter + artifact registry | `docs/1_charter_registry/` | draft |
+| 4. Observation (Domain 15) | `docs/2_observation/` (Module 3 brief, manifest, provenance trace) | reused, needs updates |
+| 4. Semantics + representations (Semantics 15) | `docs/3_semantics/`, `src/build_sqlite.py`, `src/build_windows.py` | dictionary partial; SQLite TODO |
+| 5. Evidence and reasoning (Reasoning 20) | `docs/4_evidence/evidence_report.md`, `src/exploration.py`, `src/baseline.py`, `src/train.py`, `src/evaluate.py`, `notebooks/` | baselines + metrics code ready; results TODO |
+| 6. Simulation + decision (Simulation 15) | `docs/5_simulation_decision/`, `src/simulate_alerts.py` | outline |
+| 7. Bounded AI package | `docs/6_ai/`, `src/explain_llm.py` | prompt + eval cases drafted |
+| 8. Responsibility + revision (Decision 15) | `docs/7_responsibility/responsibility_plan.md` | outline |
+
+## Layout
+```
+run_all.py  requirements.txt  .gitignore
+data/       raw/ interim/ processed/ (gitignored) + README.md
+src/        config validate cleaning exploration split build_sqlite build_windows
+            baseline train evaluate utility simulate_alerts explain_llm
+tests/      test_validate test_utility test_no_leakage test_join test_simulation
+notebooks/  module04_decision_tree_baseline.ipynb
+figures/    Module 3 + Module 4 figures; new figures land here
+models/ results/
+docs/       1_charter_registry 2_observation 3_semantics 4_evidence
+            5_simulation_decision 6_ai 7_responsibility 8_defense
+```
+
+## Reused coursework
+| From | Reused as |
+|---|---|
+| Module 3 | `src/cleaning.py`, `src/exploration.py`, `docs/2_observation/*`, figures |
+| Module 4 | `src/baseline.py` tree, `notebooks/`, `docs/3_semantics/data_dictionary.csv`, confusion-matrix figure |
+| Module 2 | `requirements.txt` base; subgroup-summary idea in evaluate TODO |
+| Module 9 | checksum validator in `src/validate.py`; explainer prompt in `src/explain_llm.py` |
+| Module 10 | sycophancy/fake-premise questions → `docs/6_ai/eval_cases.csv` |
+| Module 1 | model-card layout → `docs/5_simulation_decision/model_card.md` |
+
+## Data and license
+PhysioNet/CinC Challenge 2019 v1.0.0, CC BY 4.0. Reyna MA et al., Crit Care Med 2020;48(2):210–217, doi:10.1097/CCM.0000000000004145. Not for patient care.

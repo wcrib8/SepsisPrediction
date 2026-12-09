@@ -1,0 +1,8 @@
+# Base from Module 2 requirements.txt, plus what this project adds.
+pandas>=2.2,<4
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+matplotlib>=3.9,<4
+pyarrow>=15
+lightgbm>=4.3
+pytest>=8
