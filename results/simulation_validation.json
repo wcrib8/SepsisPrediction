@@ -1,0 +1,10 @@
+{
+  "oracle_alert_hours_equal_label_hours": true,
+  "oracle_catches_all_septic_before_onset": true,
+  "oracle_alerted_patients_equal_septic_patients": true,
+  "threshold0_no_snooze_alerts_equal_patient_hours": true,
+  "no_snooze_alert_rate_matches_evaluate_py": true,
+  "test_septic_patients": 689,
+  "test_label_hours": 6568,
+  "test_patient_hours": 388186
+}

@@ -15,7 +15,7 @@ STEPS = [
     ("windows", "src.build_windows"),    # representation 2 (feature windows)
     ("train", "src.train"),              # primary model
     ("evaluate", "src.evaluate"),        # held-out metrics + bootstrap CIs
-    # ("simulate", "src.simulate_alerts"),  # add once implemented
+    ("simulate", "src.simulate_alerts"),  # alert replay, tradeoffs, recommendation
 ]
 
 

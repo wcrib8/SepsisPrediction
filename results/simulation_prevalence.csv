@@ -1,0 +1,4 @@
+septic_patient_share,patients,septic_patients,alerts_total,alerts_per_nurse_per_shift,pct_septic_alerted_before_onset,missed_septic_patients,median_lead_time_h,pct_septic_alerted_6h_plus_before_onset,pct_nonseptic_patients_alerted,ppv_per_alert
+0.03,10084.0,303.0,13561.9,0.8577,0.846,46.65,29.65,0.7228,0.3942,0.1495
+0.0683,10084.0,689.0,15766.0,0.9751,0.8579,97.9,30.525,0.7312,0.3959,0.2943
+0.12,10084.0,1210.0,18650.8,1.119,0.861,168.25,29.975,0.7299,0.3945,0.4374

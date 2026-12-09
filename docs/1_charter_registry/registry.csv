@@ -17,9 +17,9 @@ M-003,LightGBM + icu_hour (sensitivity),model,v1,active (not for use),D-004;C-00
 M-004,LightGBM trained on hospital A (external test on B),model,v1,active (validation only),D-004;C-005,Wolf,E-001,models/lgbm_trainA.txt
 M-005,LightGBM seed replications 1-5,model,v1,active (validation only),D-004;C-005,Wolf,E-001,models/lgbm_seed{1..5}.txt
 E-001,Held-out metrics + bootstrap CIs,evidence,v1,active,M-000;M-001;M-002;M-003;M-004,Wolf,R-001,results/metrics.json; results/evaluation_report.md; figures/pr_curves.png; calibration_lgbm_v1.png; feature_importance.png
-S-001,Alert simulation,simulation,v1,planned,M-002,Wolf,R-001,src/simulate_alerts.py; results/simulation.csv
+S-001,Alert simulation,simulation,v1,active,M-002;M-000;M-001;M-004;M-005,Wolf,R-001;docs/5_simulation_decision/decision.md,src/simulate_alerts.py; results/simulation_report.md; results/simulation_*.csv; results/simulation_validation.json; figures/alert_tradeoff.png
 A-001,Risk-score explainer (LLM),AI component,v1,planned,M-002;docs/3_semantics/data_dictionary.csv,Wolf,R-001,src/explain_llm.py
-T-001,Utility / validate / leakage tests,test,v1,passing,C-001;C-002,Wolf,,tests/
+T-001,Utility / validate / leakage tests,test,v1,passing,C-001;C-002,Wolf,,tests/ (21 passing incl. test_simulation.py)
 T-002,Join tests,test,v1,passing,D-003,Wolf,,tests/test_join.py; results/sqlite_join_checks.json (8/8 on real data)
 R-001,Written defense,report,v1,draft,E-001;S-001;A-001,Wolf,,docs/8_defense/defense.md
 E-002,"Representation evidence (queries, join checks, translation losses)",evidence,v1,active,D-003;D-004,Wolf,R-001,results/sqlite_example_queries.md; results/sqlite_join_checks.json; results/windows_translation_losses.md
