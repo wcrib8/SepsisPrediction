@@ -63,7 +63,11 @@ def check_frame(df: pd.DataFrame, expected_rows=config.RAW_ROWS,
     return True
 
 
-if __name__ == "__main__":
+def main():
     print("raw sha256 OK:", check_file())
     check_frame(pd.read_parquet(config.RAW_PARQUET))
     print("raw schema/row/patient counts OK")
+
+
+if __name__ == "__main__":
+    main()

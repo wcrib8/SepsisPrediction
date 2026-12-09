@@ -1,0 +1,345 @@
+{
+  "split": {
+    "fit_patients": 24201,
+    "val_patients": 6051,
+    "test_patients": 10084,
+    "test_septic_patients": 689
+  },
+  "models": [
+    {
+      "model": "qSOFA partial (rule)",
+      "threshold": 1.0,
+      "auroc": 0.5859913407741686,
+      "auprc": 0.02147523185388035,
+      "prevalence": 0.016919724049811173,
+      "brier": 0.12030830581216222,
+      "utility": 0.007257613020614757,
+      "patient_sensitivity": 0.39332365747460085,
+      "pct_septic_alerted_before_onset": 0.3584905660377358,
+      "pct_alerted_before_onset_excl_labeled_on_arrival": 0.38552188552188554,
+      "median_lead_time_h": 35.0,
+      "pct_nonseptic_patients_ever_alerted": 0.28100053219797766,
+      "alert_hours_per_patient_day": 0.8476967227050949,
+      "ppv_alert_hour": 0.03194515352636569,
+      "ci95": {
+        "auroc": [
+          0.5725,
+          0.5997
+        ],
+        "auprc": [
+          0.0199,
+          0.0234
+        ],
+        "utility": [
+          -0.0054,
+          0.0221
+        ]
+      }
+    },
+    {
+      "model": "Module 4 decision tree",
+      "threshold": 0.6380284337964134,
+      "auroc": 0.6317300255054143,
+      "auprc": 0.028174912905639494,
+      "prevalence": 0.016919724049811173,
+      "brier": 0.23503874734401825,
+      "utility": 0.07294903325135464,
+      "patient_sensitivity": 0.6182873730043541,
+      "pct_septic_alerted_before_onset": 0.5849056603773585,
+      "pct_alerted_before_onset_excl_labeled_on_arrival": 0.6144781144781145,
+      "median_lead_time_h": 30.0,
+      "pct_nonseptic_patients_ever_alerted": 0.4226716338477914,
+      "alert_hours_per_patient_day": 1.933918276290232,
+      "ppv_alert_hour": 0.0434462915601023,
+      "ci95": {
+        "auroc": [
+          0.6152,
+          0.6482
+        ],
+        "auprc": [
+          0.0255,
+          0.0312
+        ],
+        "utility": [
+          0.0526,
+          0.0955
+        ]
+      }
+    },
+    {
+      "model": "LightGBM v1 (primary)",
+      "threshold": 0.02255019058131729,
+      "auroc": 0.832490867631698,
+      "auprc": 0.08746755907518132,
+      "prevalence": 0.016919724049811173,
+      "brier": 0.01696033876488326,
+      "utility": 0.36913252554335885,
+      "patient_sensitivity": 0.8592162554426706,
+      "pct_septic_alerted_before_onset": 0.8258345428156749,
+      "pct_alerted_before_onset_excl_labeled_on_arrival": 0.8468013468013468,
+      "median_lead_time_h": 30.0,
+      "pct_nonseptic_patients_ever_alerted": 0.3508249068653539,
+      "alert_hours_per_patient_day": 3.8284533702915615,
+      "ppv_alert_hour": 0.06554914975049658,
+      "ci95": {
+        "auroc": [
+          0.8199,
+          0.8461
+        ],
+        "auprc": [
+          0.0781,
+          0.1005
+        ],
+        "utility": [
+          0.3394,
+          0.4039
+        ]
+      }
+    },
+    {
+      "model": "LightGBM + icu_hour (sensitivity)",
+      "threshold": 0.02122946798902477,
+      "auroc": 0.8455968954331633,
+      "auprc": 0.10163752408848602,
+      "prevalence": 0.016919724049811173,
+      "brier": 0.016951577839232963,
+      "utility": 0.4096929798252455,
+      "patient_sensitivity": 0.8606676342525399,
+      "pct_septic_alerted_before_onset": 0.8330914368650217,
+      "pct_alerted_before_onset_excl_labeled_on_arrival": 0.8535353535353535,
+      "median_lead_time_h": 33.5,
+      "pct_nonseptic_patients_ever_alerted": 0.35816923895689196,
+      "alert_hours_per_patient_day": 3.7736755060718314,
+      "ppv_alert_hour": 0.07049822238969805,
+      "ci95": {
+        "auroc": [
+          0.8328,
+          0.8571
+        ],
+        "auprc": [
+          0.0908,
+          0.1178
+        ],
+        "utility": [
+          0.3788,
+          0.442
+        ]
+      }
+    },
+    {
+      "model": "LightGBM trained on A, tested on all of B",
+      "threshold": 0.0220715617116238,
+      "auroc": 0.738249361328402,
+      "auprc": 0.05005694701455965,
+      "prevalence": 0.014147074455869133,
+      "brier": 0.016073331670519993,
+      "utility": 0.18772541925989528,
+      "patient_sensitivity": 0.5788091068301225,
+      "pct_septic_alerted_before_onset": 0.532399299474606,
+      "pct_alerted_before_onset_excl_labeled_on_arrival": 0.6093579978237215,
+      "median_lead_time_h": 32.5,
+      "pct_nonseptic_patients_ever_alerted": 0.22733057588291442,
+      "alert_hours_per_patient_day": 1.6882630463454484,
+      "ppv_alert_hour": 0.06387821349949628,
+      "ci95": {
+        "auroc": [
+          0.7243,
+          0.7504
+        ],
+        "auprc": [
+          0.0451,
+          0.0565
+        ],
+        "utility": [
+          0.1655,
+          0.21
+        ]
+      }
+    },
+    {
+      "model": "LightGBM trained on A, tested on held-out A",
+      "threshold": 0.0220715617116238,
+      "auroc": 0.8069247404651241,
+      "auprc": 0.08780168724504944,
+      "prevalence": 0.020521381790163093,
+      "brier": 0.020699076886756835,
+      "utility": 0.3693829663726076,
+      "patient_sensitivity": 0.8585131894484412,
+      "pct_septic_alerted_before_onset": 0.8201438848920863,
+      "pct_alerted_before_onset_excl_labeled_on_arrival": 0.8467741935483871,
+      "median_lead_time_h": 31.0,
+      "pct_nonseptic_patients_ever_alerted": 0.4042415061674962,
+      "alert_hours_per_patient_day": 3.9641453704892773,
+      "ppv_alert_hour": 0.07211942155185819,
+      "ci95": {
+        "auroc": [
+          0.7896,
+          0.8246
+        ],
+        "auprc": [
+          0.0752,
+          0.1021
+        ],
+        "utility": [
+          0.3298,
+          0.408
+        ]
+      }
+    }
+  ],
+  "replications": [
+    {
+      "model": "seed 1",
+      "auroc": 0.8304163121118325,
+      "auprc": 0.08660296614008776,
+      "utility": 0.37672655109671493,
+      "patient_sensitivity": 0.8809869375907112
+    },
+    {
+      "model": "seed 2",
+      "auroc": 0.8291369597527968,
+      "auprc": 0.08827276594675972,
+      "utility": 0.3688790914362266,
+      "patient_sensitivity": 0.8911465892597968
+    },
+    {
+      "model": "seed 3",
+      "auroc": 0.8303340315559644,
+      "auprc": 0.08908802100447609,
+      "utility": 0.3754733769220003,
+      "patient_sensitivity": 0.8780841799709724
+    },
+    {
+      "model": "seed 4",
+      "auroc": 0.8310065438945906,
+      "auprc": 0.08457525644673324,
+      "utility": 0.36470417691400236,
+      "patient_sensitivity": 0.841799709724238
+    },
+    {
+      "model": "seed 5",
+      "auroc": 0.8294231498335485,
+      "auprc": 0.08620973764624308,
+      "utility": 0.36931397836562496,
+      "patient_sensitivity": 0.8534107402031931
+    }
+  ],
+  "top_features": {
+    "fio2_hours_since": 0.0531,
+    "white_blood_cell_count": 0.0363,
+    "hosp_admit_time": 0.0314,
+    "lactate": 0.0314,
+    "age": 0.0289,
+    "platelets": 0.0263,
+    "bun": 0.0254,
+    "ptt": 0.0237,
+    "creatinine": 0.0236,
+    "alkaline_phosphatase": 0.0225,
+    "temperature_max6": 0.0215,
+    "temperature": 0.0197,
+    "phosphate": 0.0194,
+    "hematocrit": 0.0183,
+    "hemoglobin": 0.0178
+  },
+  "subgroups": [
+    {
+      "group": "hospital",
+      "level": "A",
+      "patients": 5038,
+      "septic_patients": 417,
+      "auroc": 0.812,
+      "patient_sensitivity": 0.887,
+      "pct_nonseptic_alerted": 0.446
+    },
+    {
+      "group": "hospital",
+      "level": "B",
+      "patients": 5046,
+      "septic_patients": 272,
+      "auroc": 0.849,
+      "patient_sensitivity": 0.816,
+      "pct_nonseptic_alerted": 0.259
+    },
+    {
+      "group": "age_band",
+      "level": "<45",
+      "patients": 1549,
+      "septic_patients": 97,
+      "auroc": 0.829,
+      "patient_sensitivity": 0.866,
+      "pct_nonseptic_alerted": 0.324
+    },
+    {
+      "group": "age_band",
+      "level": "45-64",
+      "patients": 3748,
+      "septic_patients": 237,
+      "auroc": 0.834,
+      "patient_sensitivity": 0.84,
+      "pct_nonseptic_alerted": 0.345
+    },
+    {
+      "group": "age_band",
+      "level": "65-79",
+      "patients": 3444,
+      "septic_patients": 266,
+      "auroc": 0.831,
+      "patient_sensitivity": 0.853,
+      "pct_nonseptic_alerted": 0.344
+    },
+    {
+      "group": "age_band",
+      "level": "80+",
+      "patients": 1343,
+      "septic_patients": 89,
+      "auroc": 0.836,
+      "patient_sensitivity": 0.921,
+      "pct_nonseptic_alerted": 0.418
+    },
+    {
+      "group": "gender",
+      "level": "female",
+      "patients": 4491,
+      "septic_patients": 271,
+      "auroc": 0.828,
+      "patient_sensitivity": 0.852,
+      "pct_nonseptic_alerted": 0.352
+    },
+    {
+      "group": "gender",
+      "level": "male",
+      "patients": 5593,
+      "septic_patients": 418,
+      "auroc": 0.835,
+      "patient_sensitivity": 0.864,
+      "pct_nonseptic_alerted": 0.35
+    },
+    {
+      "group": "icu_unit",
+      "level": "MICU",
+      "patients": 3051,
+      "septic_patients": 246,
+      "auroc": 0.818,
+      "patient_sensitivity": 0.858,
+      "pct_nonseptic_alerted": 0.414
+    },
+    {
+      "group": "icu_unit",
+      "level": "SICU",
+      "patients": 3137,
+      "septic_patients": 149,
+      "auroc": 0.835,
+      "patient_sensitivity": 0.758,
+      "pct_nonseptic_alerted": 0.227
+    },
+    {
+      "group": "icu_unit",
+      "level": "unknown",
+      "patients": 3896,
+      "septic_patients": 294,
+      "auroc": 0.838,
+      "patient_sensitivity": 0.912,
+      "pct_nonseptic_alerted": 0.404
+    }
+  ]
+}

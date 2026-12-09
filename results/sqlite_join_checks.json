@@ -1,0 +1,10 @@
+{
+  "hour_rows_equal_clean_rows": true,
+  "patient_rows_equal_unique_patients": true,
+  "no_orphan_hours": true,
+  "no_orphan_observations": true,
+  "observation_rows_equal_nonmissing_cells": true,
+  "sepsis_ever_matches_max_label": true,
+  "hours_per_patient_match": true,
+  "wide_rebuild_matches_clean_for_5_patients": true
+}

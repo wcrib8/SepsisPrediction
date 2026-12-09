@@ -1,0 +1,13 @@
+variable,low,high,n_blanked,examples
+heart_rate,20.0,300.0,0,
+o2_sat,20.0,100.0,0,
+temperature,25.0,45.0,6,"20.9, 21.0, 23.0, 23.6, 50.0"
+systolic_bp,20.0,300.0,0,
+mean_arterial_pressure,20.0,300.0,0,
+diastolic_bp,10.0,300.0,0,
+respiration_rate,1.0,80.0,50,"81.0, 83.0, 84.0, 86.0, 88.5"
+etco2,0.0,100.0,0,
+fio2,0.21,1.0,395,"-50.0, 0.0, 0.01, 0.02, 0.03"
+ph,6.5,8.0,0,
+sao2,20.0,100.0,0,
+hematocrit,5.0,75.0,0,

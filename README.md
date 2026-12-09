@@ -10,7 +10,7 @@ Should the ICU rapid-response team be alerted when a patient's predicted sepsis 
 ```bash
 pip install -r requirements.txt
 # put sepsis_2019.parquet in data/raw/ (see data/README.md)
-python run_all.py            # validate -> clean -> explore -> sqlite -> windows -> train -> evaluate
+python run_all.py            # validate -> clean -> explore -> sqlite -> windows -> train -> evaluate (~15 min)
 python run_all.py --only explore
 pytest -q                    # verification, leakage, and controlled-failure tests
 ```
@@ -19,12 +19,12 @@ Seeds: `SEED = 42` in `src/config.py`. Data is not committed.
 ## Where each rubric item lives
 | Deliverable / criterion | Location | Status |
 |---|---|---|
-| 1. Reproducible package (Integration 10) | `run_all.py`, `requirements.txt`, `src/`, `tests/`, `data/README.md` | skeleton; validate/clean/explore/windows done |
+| 1. Reproducible package (Integration 10) | `run_all.py`, `requirements.txt`, `src/`, `tests/`, `data/README.md` | full pipeline validate → evaluate runs on real data; simulation next |
 | 2. System report + defense (Communication 10) | `docs/8_defense/defense.md`, `video_script.md` | outline |
 | 3. Charter + artifact registry | `docs/1_charter_registry/` | draft |
 | 4. Observation (Domain 15) | `docs/2_observation/` (Module 3 brief, manifest, provenance trace) | reused, needs updates |
-| 4. Semantics + representations (Semantics 15) | `docs/3_semantics/`, `src/build_sqlite.py`, `src/build_windows.py` | dictionary partial; SQLite TODO |
-| 5. Evidence and reasoning (Reasoning 20) | `docs/4_evidence/evidence_report.md`, `src/exploration.py`, `src/baseline.py`, `src/train.py`, `src/evaluate.py`, `notebooks/` | baselines + metrics code ready; results TODO |
+| 4. Semantics + representations (Semantics 15) | `docs/3_semantics/`, `src/build_sqlite.py`, `src/build_windows.py` | done: ontology, 44-column data dictionary, 143-row feature dictionary, SQLite + 8 join checks, window table + measured losses |
+| 5. Evidence and reasoning (Reasoning 20) | `docs/4_evidence/evidence_report.md`, `src/exploration.py`, `src/baseline.py`, `src/train.py`, `src/evaluate.py`, `notebooks/` | done: LightGBM AUROC 0.832 [0.820–0.846] vs tree 0.632; see docs/4_evidence/evidence_report.md |
 | 6. Simulation + decision (Simulation 15) | `docs/5_simulation_decision/`, `src/simulate_alerts.py` | outline |
 | 7. Bounded AI package | `docs/6_ai/`, `src/explain_llm.py` | prompt + eval cases drafted |
 | 8. Responsibility + revision (Decision 15) | `docs/7_responsibility/responsibility_plan.md` | outline |

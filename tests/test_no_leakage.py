@@ -27,3 +27,12 @@ def test_cleaning_keeps_every_row(raw_toy):
     df = clean(raw_toy, verbose=False)
     assert len(df) == len(raw_toy)
     assert df["row_id"].is_unique
+
+
+def test_implausible_values_are_blanked(raw_toy):
+    raw = raw_toy.copy()
+    raw.loc[0, "FiO2"] = 4000
+    raw.loc[1, "Temp"] = 50
+    df, log = clean(raw, verbose=False, return_log=True)
+    assert not (df["fio2"] > 1.0).any() and not (df["temperature"] > 45).any()
+    assert log.set_index("variable").loc["fio2", "n_blanked"] >= 1
