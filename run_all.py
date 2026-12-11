@@ -16,6 +16,7 @@ STEPS = [
     ("train", "src.train"),              # primary model
     ("evaluate", "src.evaluate"),        # held-out metrics + bootstrap CIs
     ("simulate", "src.simulate_alerts"),  # alert replay, tradeoffs, recommendation
+    ("explain", "src.explain_llm"),      # LLM explainer: evidence records + prompts (API call optional)
 ]
 
 

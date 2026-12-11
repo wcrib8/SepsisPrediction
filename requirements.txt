@@ -6,3 +6,5 @@ matplotlib>=3.9,<4
 pyarrow>=15
 lightgbm>=4.3
 pytest>=8
+# Optional, only for `python -m src.explain_llm --call` (LLM explainer API calls):
+# anthropic>=1.0

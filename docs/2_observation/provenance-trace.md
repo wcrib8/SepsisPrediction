@@ -11,8 +11,23 @@
 - Assumptions or unresolved breaks in the chain: assumes PhysioNet's documented encoding of `Gender` (1=male, 0=female) is correct, since this is not independently verifiable from the file itself; assumes `patient_id` + `hospital` + `ICULOS` uniquely identifies a raw row (confirmed for this row, not exhaustively checked for the full dataset); exact collection date/time for this specific patient-hour is not available since PhysioNet does not publish per-record timestamps (only de-identified relative hours).
 
 ---
-## Updates for the final project (TODO)
+## Updates for the final project
 
-- **Pipeline v2 note:** `src/cleaning.py` now also adds `patient_key` (patient_id + hospital) and sorts by it, so the clean table's checksum differs from the Module 3 value above. Record the new checksum in `data-source-manifest.yaml` and the registry.
-- **Forward trace (TODO):** take the same row `p000001_A_h5` forward:
-  clean row → feature-window row (which window values, which were forward-filled) → LightGBM risk score (model `M-002`, version) → alert yes/no at the recommended threshold → how it counts in the simulation → the recommendation in `docs/5_simulation_decision/decision.md`.
+- **Clean table v3:** `src/cleaning.py` now also adds `patient_key` (patient_id + hospital), sorts by it,
+  and blanks 451 physically impossible values (step 7). The clean table is now
+  `data/interim/sepsis_2019_clean.csv`, SHA-256 `42926D979604E0DD2A27CDFF2B38DF596CB23B8620F7420872F3AC2DE808AD32`
+  (recorded in `data-source-manifest.yaml` and registry `D-002`; reproduced by the Dec 10 full run).
+  Row `p000001_A_h5` had no impossible values, so its contents are unchanged from the trace above.
+
+## Forward trace of `p000001_A_h5` (Dec 10 run)
+
+| Stage | What happens to this row | Artifact |
+|---|---|---|
+| Clean row | Heart rate 103, O2 sat 88.5, FiO2 0.28 recorded this hour; temperature, diastolic BP and all labs blank | `D-002` |
+| SQLite | One `hour` row plus one `observation` row per recorded variable; the wide row rebuilds exactly (join checks) | `D-003` |
+| Feature-window row | Uses hours 1–5 only. `heart_rate_mean6` = 94.75, `o2_sat_min6` = 88.5, `fio2_hours_since` = 0; temperature and lactate stay blank (never recorded yet), with `*_hours_since` blank | `D-004` |
+| Split | Patient `p000001_A` is in the **fit** (training) set, not validation or test | `src/train.py` (seed 42) |
+| Score | `lgbm_v1` gives 0.031. Largest contributions (log-odds): `fio2_hours_since` +0.64 (FiO2 charted this hour), `o2_sat_min6` +0.18, `hosp_admit_time` +0.17 | `M-002` |
+| Alert | 0.031 ≥ 0.020, so this hour is above the recommended threshold. With the 6-hour snooze, this patient would alert at ICU hours 2, 8 and 45 of 54 | `S-001` rule |
+| Outcome | The patient never becomes septic (`sepsis_label` 0 in all 54 hours), so these would be **false alarms** | |
+| Simulation and decision | Not counted: the simulation replays test patients only, and this is a training patient. It is the kind of alert behind the 0.30 PPV and the 39.7% of non-septic patients alerted, which `decision.md` and the responsibility plan weigh | `results/simulation_report.md`, `DOC-002`, `DOC-003` |

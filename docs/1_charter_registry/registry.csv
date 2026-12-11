@@ -10,7 +10,7 @@ D-003,SQLite relational DB,representation,v1,active,D-002;C-003,Wolf,T-002,data/
 D-004,Feature-window table,representation,v1,active,D-002;C-004,Wolf,M-002,"data/processed/windows.parquet (~86 MB; 1,552,210 x 148)"
 M-000,Module 4 decision tree baseline,model,v1,active,D-002,Wolf,E-001,src/baseline.py; notebooks/module04_decision_tree_baseline.ipynb
 M-001,Partial qSOFA rule baseline,model,v1,active,D-002,Wolf,E-001,src/baseline.py
-M-002,LightGBM primary model,model,v1,active,D-004;C-005,Wolf,E-001;S-001;A-001,models/lgbm_v1.txt (+ .features.json); threshold 0.023 chosen on validation
+M-002,LightGBM primary model,model,v1,active,D-004;C-005,Wolf,E-001;S-001;A-001,models/lgbm_v1.txt (+ .features.json); utility-optimal threshold 0.023 (validation); recommended deployment threshold 0.020 + 6 h snooze (S-001)
 C-005,Training script (splits + LightGBM variants),code,v1,active,D-004,Wolf,M-002;M-003;M-004;M-005,src/train.py
 C-006,"Evaluation script (thresholds, bootstrap CIs, subgroups)",code,v1,active,M-000;M-001;M-002,Wolf,E-001,src/evaluate.py; src/utility.py
 M-003,LightGBM + icu_hour (sensitivity),model,v1,active (not for use),D-004;C-005,Wolf,E-001,models/lgbm_with_icuhour.txt
@@ -18,9 +18,16 @@ M-004,LightGBM trained on hospital A (external test on B),model,v1,active (valid
 M-005,LightGBM seed replications 1-5,model,v1,active (validation only),D-004;C-005,Wolf,E-001,models/lgbm_seed{1..5}.txt
 E-001,Held-out metrics + bootstrap CIs,evidence,v1,active,M-000;M-001;M-002;M-003;M-004,Wolf,R-001,results/metrics.json; results/evaluation_report.md; figures/pr_curves.png; calibration_lgbm_v1.png; feature_importance.png
 S-001,Alert simulation,simulation,v1,active,M-002;M-000;M-001;M-004;M-005,Wolf,R-001;docs/5_simulation_decision/decision.md,src/simulate_alerts.py; results/simulation_report.md; results/simulation_*.csv; results/simulation_validation.json; figures/alert_tradeoff.png
-A-001,Risk-score explainer (LLM),AI component,v1,planned,M-002;docs/3_semantics/data_dictionary.csv,Wolf,R-001,src/explain_llm.py
-T-001,Utility / validate / leakage tests,test,v1,passing,C-001;C-002,Wolf,,tests/ (21 passing incl. test_simulation.py)
+A-001,Risk-score explainer (LLM),AI component,v1,built; evaluation pending,M-002;S-001;DOC-001,Wolf,R-001,"src/explain_llm.py (prompt explain_v1; claude-opus-5-5, effort low); docs/6_ai/ai_package.md"
+T-001,Utility / validate / leakage tests,test,v1,passing,C-001;C-002,Wolf,,tests/ (28 passing incl. test_simulation.py and test_explain.py)
 T-002,Join tests,test,v1,passing,D-003,Wolf,,tests/test_join.py; results/sqlite_join_checks.json (8/8 on real data)
-R-001,Written defense,report,v1,draft,E-001;S-001;A-001,Wolf,,docs/8_defense/defense.md
+R-001,Written defense,report,v1,draft,E-001;S-001;A-001;DOC-002;DOC-003,Wolf,,docs/8_defense/defense.md
 E-002,"Representation evidence (queries, join checks, translation losses)",evidence,v1,active,D-003;D-004,Wolf,R-001,results/sqlite_example_queries.md; results/sqlite_join_checks.json; results/windows_translation_losses.md
 DOC-001,Data dictionary (44 columns) + feature dictionary (143 features) + ontology,semantics,v3,active,D-002,Wolf,A-001;R-001;M-002,docs/3_semantics/data_dictionary.csv; feature_dictionary.csv; ontology.md
+E-003,Explainer evidence records + prompts (10 eval cases),evidence,v1,active,A-001;M-002,Wolf,R-001,results/llm_evidence_cases.json; results/llm_prompts.md; docs/6_ai/eval_cases.csv
+E-004,"Explainer answers, trace, and grades",evidence,v1,pending (needs API key or chatbot answers),A-001;E-003,Wolf,R-001,results/llm_trace.jsonl; results/llm_eval_results.csv
+T-003,Explainer screen tests,test,v1,passing,A-001,Wolf,,tests/test_explain.py (7 tests)
+DOC-002,Recommendation and decision,decision,v1,draft,S-001,Wolf (recommender); ICU medical director / sepsis committee (decides),R-001;DOC-003,docs/5_simulation_decision/decision.md; simulation.md
+DOC-003,"Feedback, responsibility, and revision plan",governance,v1,draft,S-001;DOC-002,Wolf,R-001,docs/7_responsibility/responsibility_plan.md
+DOC-004,AI package + AI-assistance log,governance,v1,draft,A-001,Wolf,R-001,docs/6_ai/ai_package.md; docs/6_ai/ai_assistance_log.md
+C-007,Single entry point,code,v2,active,C-001;C-002;C-003;C-004;C-005;C-006;S-001;A-001,Wolf,,"run_all.py (validate, clean, explore, sqlite, windows, train, evaluate, simulate, explain)"

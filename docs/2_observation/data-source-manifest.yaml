@@ -18,8 +18,9 @@ sensitive_fields: ["Age", "Sex", "ICU length of stay", "SepsisLabel (implies hea
 allowed_uses: ["Educational/coursework exploration and analysis", "Non-commercial research consistent with PhysioNet's data use agreement"]
 prohibited_uses: ["Re-identification of any patient", "Clinical decision-making without proper validation", "Redistribution outside PhysioNet's terms"]
 analysis_table:
-  file_name: "analysis/sepsis_2019_clean.csv"
-  sha256: "083ABA6E34AA7A217C6709B0F8DB2264FD13B4DB6ED2922FF42AD8D40C31EEF1"
-  pipeline_version: "src/cleaning.py v1"
-  one_row_represents: "One hour of one ICU patient's stay, same grain as the raw data, with columns renamed to snake_case, gender recoded to text, Unit1/Unit2 merged into a single icu_unit category, and a traceable row_id (patient_id + hospital + icu_hour) added; no vital or lab values were imputed or dropped."
+  file_name: "data/interim/sepsis_2019_clean.csv"
+  sha256: "42926D979604E0DD2A27CDFF2B38DF596CB23B8620F7420872F3AC2DE808AD32"
+  pipeline_version: "src/cleaning.py v3 (written with LF line endings so the checksum is the same on Windows and Linux)"
+  one_row_represents: "One hour of one ICU patient's stay, same grain and same 1,552,210 rows as the raw data, with columns renamed to snake_case, gender recoded to text, Unit1/Unit2 merged into icu_unit, row_id (patient_id + hospital + icu_hour) and patient_key (patient_id + hospital) added, and 451 physically impossible values blanked (FiO2 outside 0.21-1.0, respiration > 80, temperature outside 25-45 C; logged in results/plausibility_blanked.csv). No other values imputed or dropped."
+  module3_version: "src/cleaning.py v1, sha256 083ABA6E34AA7A217C6709B0F8DB2264FD13B4DB6ED2922FF42AD8D40C31EEF1 (superseded)"
 open_questions: ["Exact start/end dates of data collection are not published by PhysioNet, only an approximate ~decade-long window before 2019", "Whether Hospital A and Hospital B map one-to-one to Beth Israel Deaconess and Emory, or whether that mapping varies by challenge phase/subset", "What cleaning/imputation approach to use for the informative missingness in lab values before building the analysis table"]
