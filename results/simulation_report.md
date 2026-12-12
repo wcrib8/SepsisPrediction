@@ -22,7 +22,7 @@ Assumptions: 2 patients per nurse, 12-h shifts, snooze 6 h unless stated, alarm 
                               alternative  threshold  alerts_per_nurse_per_shift  pct_septic_alerted_before_onset  missed_septic_patients  median_lead_time_h  pct_nonseptic_patients_alerted  ppv_per_alert
                     No alert (status quo)      1.000                       0.000                            0.000                     689                 NaN                           0.000            NaN
                 Partial qSOFA, both signs      1.000                       0.369                            0.358                     442                35.0                           0.281          0.139
-                            Module 4 tree      0.638                       0.690                            0.585                     286                30.0                           0.423          0.169
+                   Decision tree baseline      0.638                       0.690                            0.585                     286                30.0                           0.423          0.169
   LightGBM v1 @ utility-optimal threshold      0.023                       0.868                            0.826                     120                30.0                           0.351          0.313
 LightGBM v1 @ alarm-constrained threshold      0.020                       0.974                            0.856                      99                30.0                           0.397          0.295
 ```

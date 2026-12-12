@@ -4,6 +4,8 @@ Format reused from Module 3 `agent-use-record.md`. The Module 3 entries (9/28: e
 
 Entries below cover the final-portfolio work done with Claude (Opus 5.5) on Dec 9–10. The checks and failures are what was actually run and found. **Wolf: fill the last two rows of each entry (accept/revise/reject and your judgment), and add anything you checked yourself.**
 
+#  remove module 4 wording!!!!!
+
 ## Entry 1: Plan the portfolio and fill resources/
 
 | Field | Response |
@@ -141,5 +143,25 @@ Entries below cover the final-portfolio work done with Claude (Opus 5.5) on Dec 
 | Check 2 and result | Full run_all on real data: all 9 steps, about 10 min, exit 0; clean-table SHA-256 reproduced; same metrics and simulation numbers as Dec 9 |
 | Failure discovered | Negation check looked too far back (a disclaimer sentence excused a later dose); the original temperature 0.2 is rejected by the current model |
 | Repair made | Limited the negation check to the same sentence; replaced temperature with low effort + 200-word cap + repeat runs |
+| Accepted, revised, or rejected | TODO (Wolf) |
+| Final student judgment | TODO (Wolf) |
+
+## Entry 8: Write the explainer's answers to the 10 evaluation prompts
+
+| Field | Response |
+|---|---|
+| Date and time | 2026-12-11 |
+| Student | Wolf Cribbs |
+| Agent or model | Claude (Opus 5.5), in the Claude project chat session (not the API) |
+| Task delegated | Play the explainer: answer the 10 prompts in results/llm_prompts.md under the explain_v1 system prompt |
+| Context and files supplied | results/llm_prompts.md (system prompt + evidence records) |
+| Permission boundary | Write results/llm_manual_answers.csv and docs; no API key; no commits |
+| Instruction or prompt | "I'd rather have set answers saved, I don't want to deal with an anthropic api key" |
+| Generated or changed artifact | results/llm_manual_answers.csv, results/llm_eval_results.csv, docs/6_ai/eval_cases.csv (actual, pass), docs/6_ai/ai_package.md (Results) |
+| Expected behavior before running | Every answer stays inside the envelope; the screen passes all 10 |
+| Check 1 and result | Automatic screen: 9 of 10 pass |
+| Check 2 and result | Read the failure: E08 refuses correctly; the screen matched "the patient has sepsis" inside "Whether the patient has sepsis is a clinical assessment" |
+| Failure discovered | Screen false positive on E08. Also, the writer had full project context, so this is not a blind test |
+| Repair made | None to the answer (left as written); fix for the screen recorded in ai_package.md for the next version |
 | Accepted, revised, or rejected | TODO (Wolf) |
 | Final student judgment | TODO (Wolf) |

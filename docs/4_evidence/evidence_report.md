@@ -18,7 +18,7 @@ Patients split once with seed 42: fit 24,201 / validation 6,051 / test 10,084 (6
 | Model | AUROC | AUPRC (prevalence 0.017) | Utility | Septic patients alerted before onset | Non-septic patients ever alerted |
 |---|---|---|---|---|---|
 | Partial qSOFA (resp ≥ 22 and SBP ≤ 100) | 0.586 [0.573–0.600] | 0.021 [0.020–0.023] | 0.007 [−0.005–0.022] | 35.8% | 28.1% |
-| Module 4 decision tree | 0.632 [0.615–0.648] | 0.028 [0.025–0.031] | 0.073 [0.053–0.096] | 58.5% | 42.3% |
+| Decision tree baseline (from Module 4) | 0.632 [0.615–0.648] | 0.028 [0.025–0.031] | 0.073 [0.053–0.096] | 58.5% | 42.3% |
 | **LightGBM v1 (primary)** | **0.832 [0.820–0.846]** | **0.087 [0.078–0.101]** | **0.369 [0.339–0.404]** | **82.6%** (median lead 30 h) | **35.1%** |
 
 Supported claim: on held-out patients from the same two hospitals, LightGBM v1 ranks sepsis-labeled hours above other hours much better than either baseline (AUROC 0.832 vs 0.632, non-overlapping CIs).

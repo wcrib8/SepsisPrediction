@@ -11,7 +11,7 @@ effects on later vitals/labs, staffing changes, alerts from other systems.
 
 Outputs (results/ and figures/):
   simulation_sweep.csv          every threshold x snooze combination, LightGBM v1
-  simulation_alternatives.csv   no alert / qSOFA / Module 4 tree / LightGBM options
+  simulation_alternatives.csv   no alert / qSOFA / decision tree baseline / LightGBM options
   simulation_replications.csv   5 seed models + 50 patient-bootstrap replays at the chosen setting
   simulation_prevalence.csv     chosen setting at 3%, 7.3% (observed), 12% septic patients
   simulation_validation.json    checks of the replay against the real label rates
@@ -125,7 +125,7 @@ def resample_to_prevalence(stream, target, rng):
 
 
 def main():
-    from src.baseline import fit_module04_tree, qsofa_partial_score, tree_scores
+    from src.baseline import fit_tree_baseline, qsofa_partial_score, tree_scores
     from src.evaluate import load_booster
     from src.split import hospital_split
     from src.train import REPLICATION_SEEDS, splits
@@ -149,13 +149,13 @@ def main():
           f"{best['pct_septic_alerted_before_onset']:.1%} septic alerted before onset")
 
     # 2. Alternatives (all with the same snooze rule)
-    tree, med = fit_module04_tree(fit)
+    tree, med = fit_tree_baseline(fit)
     q = qsofa_partial_score(test).to_numpy()
     tsc = tree_scores(tree, med, test)
-    tree_thr = next(m["threshold"] for m in metrics["models"] if m["model"].startswith("Module 4"))
+    tree_thr = next(m["threshold"] for m in metrics["models"] if m["model"].startswith("Decision tree"))
     alts = [("No alert (status quo)", np.zeros(len(test)), 1.0),
             ("Partial qSOFA, both signs", q, 1.0),
-            ("Module 4 tree", tsc, tree_thr),
+            ("Decision tree baseline", tsc, tree_thr),
             ("LightGBM v1 @ utility-optimal threshold", s_test, thr_utility),
             ("LightGBM v1 @ alarm-constrained threshold", s_test, thr_c)]
     alt_rows = [{"alternative": n, "threshold": t, **run(stream, sc, t)} for n, sc, t in alts]

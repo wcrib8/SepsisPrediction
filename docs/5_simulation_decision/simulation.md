@@ -52,7 +52,7 @@ Prevalence matters most for **PPV**. At a hospital with 3% septic patients, only
 |---|---|---|---|---|---|---|
 | No alert (status quo) | — | 0 | 0% | 689 | 0% | — |
 | Partial qSOFA (both signs) | 1.0 | 0.37 | 35.8% | 442 | 28.1% | 0.14 |
-| Module 4 tree | 0.638 | 0.69 | 58.5% | 286 | 42.3% | 0.17 |
+| Decision tree baseline (from Module 4) | 0.638 | 0.69 | 58.5% | 286 | 42.3% | 0.17 |
 | LightGBM v1, utility-optimal | 0.023 | 0.87 | 82.6% | 120 | 35.1% | 0.31 |
 | **LightGBM v1, alarm-constrained** | **0.020** | **0.97** | **85.6%** | **99** | **39.7%** | **0.30** |
 

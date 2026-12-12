@@ -37,7 +37,7 @@
       }
     },
     {
-      "model": "Module 4 decision tree",
+      "model": "Decision tree baseline",
       "threshold": 0.6380284337964134,
       "auroc": 0.6317300255054143,
       "auprc": 0.028174912905639494,

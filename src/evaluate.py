@@ -17,7 +17,7 @@ from sklearn.metrics import (average_precision_score, brier_score_loss,
                              precision_recall_curve, roc_auc_score)
 
 from src import config
-from src.baseline import fit_module04_tree, qsofa_partial_score, tree_scores
+from src.baseline import fit_tree_baseline, qsofa_partial_score, tree_scores
 from src.split import hospital_split
 from src.train import REPLICATION_SEEDS, splits
 from src.utility import UtilityFrame
@@ -133,12 +133,12 @@ def main():
     results.append(evaluate_model("qSOFA partial (rule)", test, val, q_test, q_val, candidates=[0.5, 1.0]))
     scores_for_plot["qSOFA partial"] = q_test
 
-    # Baseline 2: Module 4 decision tree (3 vitals, depth 3, balanced)
-    tree, med = fit_module04_tree(fit)
+    # Baseline 2: decision tree from Module 4 (3 vitals, depth 3, balanced)
+    tree, med = fit_tree_baseline(fit)
     t_val, t_test = tree_scores(tree, med, val), tree_scores(tree, med, test)
-    results.append(evaluate_model("Module 4 decision tree", test, val, t_test, t_val,
+    results.append(evaluate_model("Decision tree baseline", test, val, t_test, t_val,
                                   candidates=np.unique(t_val)))
-    scores_for_plot["Module 4 tree"] = t_test
+    scores_for_plot["Decision tree baseline"] = t_test
 
     # Primary model + icu_hour sensitivity
     for name, label in [("lgbm_v1", "LightGBM v1 (primary)"),
