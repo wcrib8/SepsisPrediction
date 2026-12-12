@@ -1,6 +1,4 @@
-"""Patient-level train/test split (never split by row).
-
-Same approach as Module 4 (GroupShuffleSplit on patient_id + hospital).
+"""Patient-level train/test split (never split by row). GroupShuffleSplit on patient_id + hospital.
 """
 import pandas as pd
 from sklearn.model_selection import GroupShuffleSplit

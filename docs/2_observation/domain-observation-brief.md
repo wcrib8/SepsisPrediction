@@ -1,7 +1,5 @@
 # Domain and Observation Brief
 
-Keep the completed brief to two pages or fewer, excluding the boundary diagram.
-
 - Focal question: Can early, hour-by-hour changes in a hospitalized patient's vital signs and lab results help flag sepsis before it is clinically diagnosed?
 - Decision owner: ICU/hospital staff, or attending physicians and nurses, who would act on an early-warning alert.
 - Affected stakeholders: ICU patients and their families, bedside nurses and physicians, hospital administrators, and future researchers building on this benchmark.

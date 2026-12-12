@@ -1,4 +1,4 @@
-"""Step 3: representation 1 - relational (SQLite). Pattern from Module 7.
+"""Step 3: representation 1 - relational (SQLite)
 
 Schema (one fact per place; keys enforce identity):
   patient(patient_key PK, patient_id, hospital, age, gender, icu_unit, hosp_admit_time,
@@ -23,7 +23,7 @@ STATIC = ["age", "gender", "icu_unit", "hosp_admit_time"]
 HOUR_COLS = ["row_id", "patient_key", "icu_hour", config.OUTCOME]
 ID_COLS = ["row_id", "patient_key", "patient_id", "hospital", "icu_hour", config.OUTCOME] + STATIC
 
-# kind, unit as documented by PhysioNet, unit assumed after the Dec 9 audit
+# kind, unit as documented by PhysioNet, unit assumed after the audit
 VARIABLES = {
     "heart_rate": ("vital", "beats/min", "beats/min"),
     "o2_sat": ("vital", "%", "%"),

@@ -17,7 +17,7 @@ MODELS_DIR = ROOT / "models"
 RESULTS_DIR = ROOT / "results"
 FIGURES_DIR = ROOT / "figures"
 
-SEED = 42  # same seed as the Module 4 decision tree
+SEED = 42  # same seed as the baseline decision tree
 TEST_FRACTION = 0.25
 
 OUTCOME = "sepsis_label"

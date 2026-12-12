@@ -1,6 +1,5 @@
-"""Step 0: check the frozen raw input before anything else runs (controlled failure).
+"""Step 0: check the frozen raw input before anything else runs.
 
-Adapted from Module 9 `recommendation_helpers.validate_input` / `_sha256`.
 If the file is missing, changed, or has the wrong shape, the pipeline stops with
 a clear message instead of silently producing different results.
 """

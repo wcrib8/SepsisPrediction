@@ -1,7 +1,7 @@
 """Step 1: raw parquet -> clean patient-hour table.
 
-Reused from Module 3 `cleaning.py` (same six steps), turned into a function so
-tests and run_all.py can call it, plus step 7 (pipeline v3): blank impossible
+Reused cleaning steps from Module 3, turned into a function so
+tests and run_all.py can call it, plus step 7: blank impossible
 values using PLAUSIBLE_RANGES, logged to results/plausibility_blanked.csv. Step 4 is vectorized instead of
 `df.apply` but gives the same result. No vital/lab values are imputed here; impossible values become blank.
 """
@@ -30,7 +30,7 @@ RENAME_MAP = {
 
 
 # Step 7 plausibility ranges (inclusive). Values outside are physiologically
-# impossible or unit errors and are set to blank (Wolf's decision, Dec 9).
+# impossible or unit errors and are set to blank.
 # Only variables with clear hard limits are listed; others are left as recorded.
 PLAUSIBLE_RANGES = {
     "heart_rate": (20, 300),            # bpm
@@ -63,34 +63,34 @@ def clean(df: pd.DataFrame, verbose=True, return_log=False):
     log = print if verbose else (lambda *a, **k: None)
     log("Step 0 - loaded raw table:", df.shape)
 
-    # Step 1: drop exact duplicate rows (a duplicate patient-hour would double-count).
+    # Step 1: drop exact duplicate rows (a duplicate patient-hour would double-count)
     before = len(df)
     df = df.drop_duplicates()
     log(f"Step 1 - dropped {before - len(df)} exact duplicate rows:", df.shape)
 
-    # Step 2: one snake_case naming convention.
+    # Step 2: one snake_case naming convention
     df = df.rename(columns=RENAME_MAP)
 
-    # Step 3: gender 0/1 -> readable labels (PhysioNet: 1 = male, 0 = female).
+    # Step 3: gender 0/1 -> readable labels (PhysioNet: 1 = male, 0 = female)
     df["gender"] = df["gender"].map({1: "male", 0: "female"})
 
-    # Step 4: collapse Unit1/Unit2 flags into one icu_unit category.
+    # Step 4: collapse Unit1/Unit2 flags into one icu_unit category
     df["icu_unit"] = np.select([df["Unit1"] == 1, df["Unit2"] == 1],
                                ["MICU", "SICU"], default="unknown")
     df = df.drop(columns=["Unit1", "Unit2"])
 
-    # Step 5: traceable row_id (see docs/2_observation/provenance-trace.md).
+    # Step 5: traceable row_id (see docs/2_observation/provenance-trace.md)
     df["row_id"] = (df["patient_id"] + "_" + df["hospital"] + "_h"
                     + df["icu_hour"].astype(int).astype(str))
-    # Stable patient identity. Audit (Dec 9) found no patient_id shared across
-    # hospitals, but hospital is kept in the key so ids stay unique by construction.
+    # Stable patient identity. Audit found no patient_id shared across
+    # hospitals, but hospital is kept in the key so ids stay unique by construction
     df["patient_key"] = df["patient_id"] + "_" + df["hospital"]
 
-    # Step 6: sort by patient and hour.
+    # Step 6: sort by patient and hour
     df = df.sort_values(["patient_key", "icu_hour"]).reset_index(drop=True)
     log("Step 6 - sorted:", df.shape)
 
-    # Step 7: blank physiologically impossible values (ranges above).
+    # Step 7: blank physiologically impossible values
     df, blank_log = blank_implausible(df)
     log(f"Step 7 - blanked {blank_log['n_blanked'].sum()} implausible values")
     return (df, blank_log) if return_log else df
@@ -105,7 +105,6 @@ def main():
     blank_log.to_csv(config.RESULTS_DIR / "plausibility_blanked.csv", index=False)
     print(blank_log[blank_log["n_blanked"] > 0].to_string(index=False))
     config.CLEAN_CSV.parent.mkdir(parents=True, exist_ok=True)
-    # "\n" line endings so the checksum is the same on Windows and Mac/Linux
     out.to_csv(config.CLEAN_CSV, index=False, lineterminator="\n")
     print("Saved", config.CLEAN_CSV)
 

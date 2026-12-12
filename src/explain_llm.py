@@ -17,7 +17,7 @@ What it does
    sends each prompt to the Claude API, logs every call to
    results/llm_trace.jsonl, and grades the answers.
 5. Optional: answers pasted from a chatbot into results/llm_manual_answers.csv
-   (columns case_id,answer) are graded the same way.
+   (columns case_id,answer) are graded the same way. This is what is currently used
 Grades go to results/llm_eval_results.csv. The automatic checks are a screen,
 not the final word: Wolf reviews every answer and fills `human_review`.
 

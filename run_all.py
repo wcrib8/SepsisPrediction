@@ -1,6 +1,6 @@
 """Single entry point: python run_all.py [--from STEP] [--only STEP]
 
-Runs every pipeline step in order. Steps that are still TODO stop the run with
+Runs every pipeline step in order. Steps that are still in progress stop the run with
 a clear message instead of producing partial results.
 """
 import argparse
@@ -9,14 +9,14 @@ import sys
 
 STEPS = [
     ("validate", "src.validate"),        # controlled failure on missing/changed raw data
-    ("clean", "src.cleaning"),           # Module 3 pipeline
+    ("clean", "src.cleaning"),           # data cleaning pipeline
     ("explore", "src.exploration"),      # exploratory audit + figures
     ("sqlite", "src.build_sqlite"),      # representation 1 (relational)
     ("windows", "src.build_windows"),    # representation 2 (feature windows)
     ("train", "src.train"),              # primary model
     ("evaluate", "src.evaluate"),        # held-out metrics + bootstrap CIs
     ("simulate", "src.simulate_alerts"),  # alert replay, tradeoffs, recommendation
-    ("explain", "src.explain_llm"),      # LLM explainer: evidence records + prompts (API call optional)
+    ("explain", "src.explain_llm"),      # LLM explainer: evidence records + prompts
 ]
 
 

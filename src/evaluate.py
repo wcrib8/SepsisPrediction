@@ -133,7 +133,7 @@ def main():
     results.append(evaluate_model("qSOFA partial (rule)", test, val, q_test, q_val, candidates=[0.5, 1.0]))
     scores_for_plot["qSOFA partial"] = q_test
 
-    # Baseline 2: decision tree from Module 4 (3 vitals, depth 3, balanced)
+    # Baseline 2: decision tree baseline (3 vitals, depth 3, balanced)
     tree, med = fit_tree_baseline(fit)
     t_val, t_test = tree_scores(tree, med, val), tree_scores(tree, med, test)
     results.append(evaluate_model("Decision tree baseline", test, val, t_test, t_val,

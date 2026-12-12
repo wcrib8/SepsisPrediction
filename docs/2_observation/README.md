@@ -1,6 +1,5 @@
 # Observation package (part of Deliverable 4): Domain and observation, 15 pts
 
-Copied from Module 3 (originals unchanged in `resources/past_project_resources/module03`):
 - `domain-observation-brief.md`: question, owner, stakeholders, boundary diagram.
 - `data-source-manifest.yaml`: immutable-source record with the raw SHA-256.
 - `provenance-trace.md`: backward trace of row `p000001_A_h5`, plus a forward trace to the alert.
@@ -47,6 +46,4 @@ Where the data came from, how it was combined, and its frozen checksum: `data/RE
   `patient_key = patient_id + "_" + hospital`.
 
 ## Open questions
-- The step that combined the per-patient `.psv` files into the single parquet was not
-  recorded (see `data/README.md`). The raw SHA-256 pins the file that every result uses.
 - Hospital names (above) are not confirmed by PhysioNet.

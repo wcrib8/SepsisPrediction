@@ -6,7 +6,7 @@ score >= threshold, unless the same patient already alerted within the last
 `snooze_hours` (alarm-fatigue control). Nurses look after NURSE_RATIO patients
 over a 12-hour shift.
 
-Not represented (state these limits): clinician response to alerts, treatment
+Not represented (limits): clinician response to alerts, treatment
 effects on later vitals/labs, staffing changes, alerts from other systems.
 
 Outputs (results/ and figures/):
@@ -28,7 +28,7 @@ import pandas as pd
 from src import config
 
 SNOOZE_HOURS = 6
-NURSE_RATIO = 2          # ICU patients per nurse (state this assumption in the report)
+NURSE_RATIO = 2          # ICU patients per nurse, assumption for the alert-per-nurse-per-shift metric
 SHIFT_HOURS = 12
 MAX_ALERTS_PER_NURSE_SHIFT = 1.0   # constraint used for the recommendation (a choice, not a fact)
 Y = config.OUTCOME

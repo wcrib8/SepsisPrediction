@@ -11,4 +11,12 @@ Organize as question → claims → alternatives → decision. Precise claims wi
 8. **Reproducibility and what I personally verified** (~150) — one-command run, tests, traces
 9. **Unresolved gaps** (~100)
 
+
+Hundreds of hospitals around the globe are bustling with patients, healthcare professionals, and visitors. A common problem that arises when treating patients is Sepsis. In tackling this problem, I wanted to find out if sepsis could be predicted and treated earlier than when it is usually identified in healthcare facilities. This would help healthcare professionals and companies.
+
+Data came from the sepsis 2019 physionet.
+
+
+
+
 Word count: TODO
